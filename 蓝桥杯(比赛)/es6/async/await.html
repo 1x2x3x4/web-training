@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        
+      async  function fun1(){
+            return "111"
+            
+        }
+        fun1().then(data =>{
+            console.log(data);
+            
+        })
+        
+        //返回值resolve reject
+
+
+        //fecthAPI
+        function fecth1(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(() => {
+                    console.log("接口1请求成功");
+                    
+                resolve("接口1请求成功") 
+                }, 1000);
+            })
+        }
+        function fecth2(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(() => {
+                    console.log("接口2请求成功");
+                    resolve("接口2请求成功") 
+                }, 1000);
+            })
+        }
+        function fecth3(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(() => {
+                    console.log("接口3请求成功");
+                    resolve("接口3请求成功")
+                }, 1000);
+            })
+        }
+        
+       
+        //异步函数：不在同步主线程的顺序下执行的函数
+        
+        async function buy(){
+
+            var data1 = await fecth1()  //await作用是等待promise返回
+            var data2 = await fecth2()
+            var data3 = await fecth3()
+        }
+
+        // buy()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // function buy(){
+        //     //第一个接口的调用返回
+        //     fecth1().then(data =>{
+        //         console.log(data);
+
+        //         //第二个接口的调用返回
+        //         fecth2().then(data2 =>{
+        //             console.log(data2);
+
+        //             //第三个接口的调用返回
+        //             fecth3().then(data3 =>{
+        //                 console.log(data3);
+                        
+        //             })
+                    
+        //         })
+                
+        //     })
+
+        // }
+        // buy()
+
+
+
+
+    </script>
+</body>
+</html>

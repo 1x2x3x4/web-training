@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- 模块化：将代码分成多个模块，有多个程序员共同开发完成 
+        1.导入模块化代码，script类型为module 
+    -->
+
+    <!-- 这两个文件是module，作为需要在模块里面设置导出 -->
+
+    <script src="./a.js" type="module"></script>
+    <script src="./b.js" type="module"></script>
+    
+    <script type="module">
+        
+        /*
+            1.命名导入：单个，多个
+                import 变量 from js模块
+            2.命名导入的东西，会存放在一个对象里面，需要一个对象类型去接收
+            3.命名导入的时候，导入导出的变量名必须一致
+            4.默认导入的时候，不要有对象去接收，直接变量接收
+            5.导入所有export时候，使用*关键字，但是一定要重命名，as用于重命名
+                补充：导出所有的时候，默认导出的部分，会自动生成一个key，名字叫做default
+        */
+       //导入a.js文件里面的age属性：混合导出：命名+默认
+       import e,{age} from "./a.js"
+       e.eat()
+       console.log(age);
+       
+       //导入c.js的所有导出
+       import * as data from "./c.js"
+        console.log(data);
+        console.log(data.a);
+        data.default.fun1()
+
+        //导入b.js文件（解决重名问题）
+        import {age as ageB} from "./b.js"
+        console.log(ageB);
+        
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // import {age,introduce} from "./a.js"
+
+        // console.log(age);
+        // introduce()
+
+        // //导入b.js文件
+        // import {introduce1} from "./b.js"
+        // introduce1()
+
+        // //导入c.js文件
+        // import{fun1,fun2,d,address} from "./c.js"
+        // console.log(address);
+        // fun2()
+
+       
+        // import ee from "./a.js"    //默认导出直接是名字，且名字可以更换
+        // console.log(ee);
+        // ee.eat()
+        // ee.eat2()
+        
+       
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        td,th{
+            width: 100px;
+            text-align: center;
+        }
+        tr{
+            background-color:antiquewhite;
+        }
+    </style>
+</head>
+<body>
+    <table id="table1">
+        <!-- 行，列 -->
+        <tr>
+            <th>姓名</th>
+            <th>年龄</th>
+            <th>地址</th>
+            <th>单位</th>
+            <th>邮箱</th>
+        </tr>
+        <tr>
+            <td>孙悟空</td>
+            <td>30000岁</td>
+            <td>花果山</td>
+            <td>天庭</td>
+            <td>123456@qq.com</td>
+        </tr>
+        <tr>
+            <td>孙悟空</td>
+            <td>30000岁</td>
+            <td>花果山</td>
+            <td>天庭</td>
+            <td>123456@qq.com</td>
+        </tr>
+        <tr>
+            <td>孙悟空</td>
+            <td>30000岁</td>
+            <td>花果山</td>
+            <td>天庭</td>
+            <td>123456@qq.com</td>
+        </tr>
+        <tr>
+            <td>孙悟空</td>
+            <td>30000岁</td>
+            <td>花果山</td>
+            <td>天庭</td>
+            <td>123456@qq.com</td>
+        </tr>
+        
+    </table>
+
+    <script>
+        var table = document.getElementById("table1")
+        //获取表格行
+        var rows = table.rows;
+
+        for(var i = 1;i<rows.length;i++)
+        {
+            var row = rows[i];
+            console.log(row);
+            
+            row.onmouseover = function(){
+                this.style.backgroundColor = 'orange'
+                
+            }
+            var row = rows[i];
+            row.onmouseleave = function(){
+                this.style.backgroundColor= 'antiquewhite';
+            }
+        }
+
+        
+
+    </script>
+</body>
+</html>

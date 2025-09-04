@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body,html{
+            width: 100%;
+            height: 100%;
+            cursor: url("")50,50,auto;
+        }
+        
+        .fly{
+            width: 80px;
+            height: 80px;
+            position: fixed;
+        }
+        .boom{
+            width: 100px;
+            height: 100px;
+            display: none;
+            position: fixed;
+        }
+    </style>
+</head>
+<body>
+    <h1>分数：
+        <span class="score">0</span>
+    </h1>
+    <img src="" alt="在飞的苍蝇" class="fly">
+    <img src="" alt="爆炸" class="boom">
+
+    <script>
+        var fly =document.querySelector(".fly");
+        var boom = document.querySelector(".boom");
+        var score = 0;
+
+        var flyleft = getRandomInteger(100,1200)+'px';
+        var flytop = getRandomInteger(100,500)+'px';
+
+        fly.style.left = flyleft;
+        fly.style.top = flytop;
+
+        //Math.random() [1,10) 1500*700
+        function getRandomInteger(min,max)
+        {
+           return Math.floor(Math.random()*(max-min+1)+min)  //[1,10]
+        }
+
+        fly.onclick = function(){
+            //分数
+            score = score+1;
+            document.querySelector(".score").innerText = score;
+            console.log(score);
+            
+            //设置爆炸的位置
+            boom.style.left = flyleft;
+            boom.style.top = flytop;
+            boom.style.display = "block"
+            //设置范围
+            flyleft = getRandomInteger(100,1200)+'px'
+            flytop = getRandomInteger(100,500)+'px';
+
+            fly.style.left = flyleft;
+            fly.style.top = flytop;
+        }
+    </script>
+
+</body>
+</html>

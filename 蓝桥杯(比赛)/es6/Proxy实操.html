@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .count{
+            text-align: center;
+            font-size: 30px;
+            font-weight: 900px;
+        }
+    </style>
+</head>
+<body>
+    <div class="count">Count:0</div>
+    <button onclick="add()">+</button>
+    <script>
+
+        //4.数据的响应式显示
+       var obj2 = {
+        count:0
+       }
+       var handler ={
+        set(target,prop,value){
+            //更改DOM内容
+            document.querySelector(".count").innerText = `Count:${value}`
+            //数据更新
+            target[prop] = value
+            return true
+        }
+       }
+       var proxy = new Proxy(obj2,handler);
+       function add(){
+        proxy.count++;
+
+       }
+
+// //1.只读
+        // var obj = {
+        //     name:"吴彦祖"
+        // }
+        // var handler ={
+        //     //get
+
+
+        //     //set
+        //     set(target,prop,value){
+        //         throw new Error("违规行为，不允许赋值！")
+        //         return false;
+        //     }
+        // }
+        // var proxy = new Proxy(obj,handler)
+        // console.log(obj.name);
+        // proxy.name ="9999"
+
+
+        //2.日志，记录属性的更新
+        //3.限制属性被访问，权限的控制
+        
+        // var obj1 = {
+        //     name:"111",
+        //     password:"123"
+        // }        
+        // var handler = {
+        //     //get
+        //     get(target,prop){
+        //         if(prop === "password"){
+        //             throw new Error("违规操作！！！")
+        //         }
+        //         console.log(`${prop}属性被读取`);//书写本地文件                
+        //         return target[prop]
+        //     },
+        //     set(target,prop,value){
+        //         console.log(`设置属性${prop}=>${value}`);
+                
+        //         target[prop] = value
+        //         return true
+        //     }
+        // }
+
+        // const proxy = new Proxy(obj1,handler);
+        // proxy.name = "好帅1"
+        // proxy.name = "好帅2"
+        // proxy.name = "好帅3"
+        // proxy.name = "好帅4"
+        // console.log(proxy.name);
+        // console.log(proxy.password);
+        
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        //5.防抖：模拟一个输入的场景，输入完一定事件内不在输入，则做模糊搜索
+        let timer;
+        let count = 0
+        function inputfunction(text){
+
+            console.log("搜索内容："+text);
+            
+        }
+        var handler = {
+            apply(target,thisArg,args){
+
+                //写一个定时器，如果定时器时间内还有请求apply，就重置定时器
+                clearTimeout(timer)
+                //1.清除定时器
+                //2.
+                
+                timer = setTimeout(() => {
+                    target(...args)
+                }, 1000);
+                
+            }
+        }
+        var proxy = new Proxy(inputfunction,handler);
+        proxy("a")
+        proxy("abc")
+        proxy("aaaaa")
+        function add(){
+            count++;
+            proxy(count)
+        }
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

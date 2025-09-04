@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .dateDiv{
+            width: 600px;
+            height: 600px;
+            margin: auto;
+            background-color:antiquewhite;
+            display: flex;
+            flex-wrap: wrap;
+            /* justify-content: space-between;
+            align-content: space-between; */
+
+        }
+        .item{
+            width: 200px;
+            height: 200px;
+            background-color:rgb(52, 166, 166);
+            border: 2px solid white;
+            box-sizing: border-box;
+            line-height: 200px;
+            text-align: center;
+            font-size: 20px;
+            color: white;
+        }
+        #center{
+            background-color: rgb(174, 58, 40);
+        }
+        .highLight{
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+    <div class="dateDiv">
+        <div class="item" id="box1">奖品1</div>
+        <div class="item" id="box2">奖品2</div>
+        <div class="item" id="box3">奖品3</div>
+        <div class="item" id="box8">奖品8</div>
+        <div class="item" id="center">开始</div>
+        <div class="item" id="box4">奖品4</div>
+        <div class="item" id="box7">奖品7</div>
+        <div class="item" id="box6">奖品6</div>
+        <div class="item" id="box5">奖品5</div>
+        
+    </div>
+
+    <script>
+        var currentIndex = 0; //默认开始下标
+        var beginDiv = document.getElementById("center")
+        var lastIndex = 8 //上次显示下标
+        var circle = 0;
+
+        beginDiv.onclick = function(){
+
+            //确定的抽中的那个[1,8]
+            var winner = Math.floor(Math.random()*8+1)
+                      
+            //开始定时器
+            var timer = setInterval(function(){
+                currentIndex++;     //1
+
+                if(currentIndex > 8){
+                    currentIndex = 1;
+                    circle++;
+                }
+
+                var currentItem = document.getElementById("box"+currentIndex);
+                currentItem.classList.add("highLight");
+
+                //上一个index，去除样式
+                var lastItem = document.getElementById("box"+lastIndex);
+                lastItem.classList.remove("highLight");
+
+                lastIndex = currentIndex;
+
+                if(currentIndex == winner && circle ==3){
+                    
+                    //停止定时器
+                    clearInterval(timer);
+                    console.log('抽中了第'+winner+'个');
+                    currentIndex = 0;
+                    circle = 0
+                    
+                }
+
+            },100) //0.1s
+        }
+        
+
+    </script>
+    
+    
+</body>
+</html>

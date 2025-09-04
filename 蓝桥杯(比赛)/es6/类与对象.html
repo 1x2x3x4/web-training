@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        /*
+            人：姓名，性别，身高
+
+
+        */
+       //对象   ---抽象化得到类 ---快速创建很多个类
+       const xxx = {
+            name:"123",
+            age:24,
+            skill:"99999999",
+            introduce3(){
+                console.log(`我叫${xxx.name},我的技能是：${xxx['skill']}`);
+            }
+       }
+
+
+
+       const yyy = {
+            name:"111",
+            age:30,
+            skill:"88888888888888888",
+            introduce3(){
+                console.log(`我叫${yyy.name},我的技能是：${yyy['skill']}`);
+            }
+       }
+
+       //创建学生类
+       class Student {
+            //默认自带构造器，用于生成对象
+            //有参数的构造器，这样能在创建对象的时候，同时赋值
+            constructor(name,age,skill){
+                //当前类设置默认属性
+                this.name = name;
+                this.age = age;
+                this.skill = skill;
+            }
+            introduce(){
+                console.log(`我叫${this.name},我的技能是：${this.skill}`);
+            }
+            
+       }
+       const stu = new Student(170,120)
+       console.log(stu);
+       const stu2 = new Student("xxx",18,"shot")
+       const stu3 = new Student("yyy",19,"beal")
+       stu2.introduce()
+       stu3.introduce()
+       
+       
+
+    
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        array1 = ["123","456","789","1011","1213"];
+        array1.push("xxx");
+        console.log(array1);
+        
+        array1.unshift("999");
+        console.log(array1);
+        
+        array1.pop();
+        console.log(array1);
+
+        array1.shift();
+        console.log(array1);
+
+        array1.reverse();
+        console.log(array1);
+
+        arr = [10,55,66,99,10,1,55,100];
+        //使用回调函数（目前没有深入学习）
+        // arr.sort();
+        console.log(arr);
+
+        var dd = arr.indexOf(55);
+        console.log(dd);
+
+        var ee = arr.lastIndexOf(55);
+        console.log(ee);
+
+        // array1.join();
+        // console.log(array1);
+
+        array1.forEach(function(value,index){
+
+            console.log(value);
+            console.log(index);
+            
+        })
+
+        var hh = array1.includes("123");
+        console.log(hh);
+        console.log(array1);
+        array1.splice(0,2,"xxx","yyy","zzz","xyz");
+        console.log(array1);
+
+        var ll = arr.concat(array1);
+        console.log(ll);
+        
+        var pp = array1.splice(0,2);  0<=x <2
+        console.log(pp);
+        
+        
+
+
+
+        
+        
+        
+
+        
+        
+        
+        
+    </script>
+</body>
+</html>

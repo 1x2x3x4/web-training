@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            width: 200px;
+            height: 100px;
+            background-color: bisque;
+            font-size: 24px;
+            line-height: 100px;
+            border-radius: 20px;
+            margin-top: 20px;
+            text-align: center;
+
+            transition: all 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+    <div class="div1">div1</div>
+    <div class="div1">div2</div>
+    <div class="div1">div3</div>
+
+
+    <script>
+        var div1s = document.querySelectorAll(".div1")
+        
+        for(var i = 0;i<div1s.length;i++){
+            var div1 = div1s[i];
+
+            div1.onmouseenter = function(){
+               
+                //大小
+                this.style.width = "300px"
+                this.style.height = "150px"
+                this.style.lineHeight = "150px"
+                
+            }
+            div1.onmouseleave = function(){
+                 this.style.width = "200px"
+                this.style.height = "100px"
+                this.style.lineHeight = "100px"
+                
+            }
+        }
+        
+
+    </script>
+</body>
+</html>

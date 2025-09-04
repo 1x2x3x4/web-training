@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            width: 600px;
+            margin: 20px auto;
+            font-family: Arial, sans-serif;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-img {
+            width: 80px;
+            height: 80px;
+            margin-right: 20px;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+    </style>
+</head>
+
+<div class="container">
+    <div id="list">
+        
+    </div>
+</div>
+
+
+<body>
+    <script>
+        //1.fetch是window的函数
+        
+        fetch("./carList.json") //发起get请求，默认返回的就是Promise
+        .then(response =>{
+
+            //2.处理状态 response.ok
+            if(response.ok){
+                
+                //3.得到数据，解析json：response.json()是一个Promise对象
+                return response.json()
+           
+            }
+            else{
+                //异常
+                console.log("错误代码为："+response.status);
+            }
+
+        })
+        //第四步
+        .then(data =>{
+            var list = document.querySelector("#list")
+                //3.3 遍历json数据，动态创建item元素,添加到list上
+
+                for(var i= 0;i<data.length;i++){
+                    
+                    var rowData = data[i]   //  得到每一条的数组内容
+                    //创建单行div：item
+                    var item = document.createElement("div")
+                    item.className = "item"
+                    //给item添加图片item-img和内容item-info
+                    item.innerHTML = `
+                        <img src="${rowData.img}" alt=""class="item-img">
+                        <div class="item-info">
+                            <div class="item-name">${rowData.name}</div>
+                            <div class="item-price">${rowData.price}</div>
+                        </div>
+                    `
+                    //3.6将item添加到list
+                    list.appendChild(item)
+                }
+            
+            
+        })
+        .catch(error =>{
+
+
+            console.log("请求失败"+error.message);
+            
+        })
+
+
+    </script>
+</body>
+</html>

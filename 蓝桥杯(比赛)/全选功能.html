@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+    <input type="checkbox" id="username">全选
+    <input type="checkbox">榴莲
+    <input type="checkbox">草莓
+    <input type="checkbox">西瓜
+    <input type="checkbox">香蕉
+    <input type="checkbox">橙子
+
+
+    <script>
+        var inputs = document.getElementsByTagName("input")
+        console.log(inputs);
+        
+
+        //每一个按钮点击事件
+        for(var i = 1;i<inputs.length;i++){
+            inputs[i].onclick = function(){
+                
+                //是否判断为全选
+                if(isSelectALL() == true){
+                    //全选
+                    inputs[0].checked = true;
+                }
+                else{
+                    //非全选
+                    inputs[0].checked = false;
+                }
+               
+                
+            }
+        }
+
+        //判断
+        function isSelectALL()
+        {
+            var isAll = true;//假设为真
+            for(var i = 1; i<inputs.length;i++)
+            {
+                if(inputs[i].checked == false)
+                {
+                    isAll = false;//假
+                    // return isAll;
+                }
+            }
+            return isAll;
+        }
+
+        //全选
+        inputs[0].onclick = function(){
+            for(var i = 1;i<inputs.length;i++)
+            {
+                
+                inputs[i].checked = this.checked;
+            }
+        }
+
+
+    </script>
+
+</body>
+</html>

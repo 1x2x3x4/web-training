@@ -1,0 +1,154 @@
+<!-- 
+项目流程：
+首先创建父标签，在父标签下分别创建若干子标签 
+并添加相应的样式
+分别给子标签添加上onmouseenter鼠标事件，通过修改left属性，完成各个子标签的切换。
+之后创建一个changeContent函数，通过给子标签设置自定义属性index，使用innerText更新到网页的contents中去
+
+
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: url("https://game.gtimg.cn/images/yxzj/web202311/bg-5ada2842.png");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+        .dataDiv{
+            width: 600px;
+            height: 300px;
+            border: 2px solid gray;
+            background-color: #8e828265;
+            margin: 600px auto 0 auto;
+            border-radius: 5px;
+            position: relative;
+
+        }
+        .titles {
+            width: 80%;
+            height: 35px;
+        }
+        .title{
+            width: 20%;
+            height: 30px;
+            text-align: center;
+            font-size: 20px;
+            color: white;
+            float: left;
+            margin: auto;
+            
+        }
+        .line{
+            width: 100%;
+            height: 1px;
+            background-color: gray;
+        }
+        .selectImg{
+            width: 16%;
+            position: absolute;       
+            top: 27px;   
+            transition: all 0.2s linear;
+            left: 0%;
+              
+        }
+        .content{
+            padding-left: 30px;
+            padding-right: 30px;
+            padding-top: 20px;
+            color: white;
+            font-size: 17px;
+            box-sizing: border-box;
+            height: 25px;
+            line-height: 25px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="dataDiv">
+        <!-- 排标题 -->
+         <div class="titles">
+            <div class="title">热门</div>
+            <div class="title">公告</div>
+            <div class="title">新闻</div>
+            <div class="title">活动</div>
+            <div class="title">赛事</div>
+         </div>
+         <div class="line"></div>
+         <img class="selectImg" src="./tab.png" alt="">
+
+         <div class="contents">
+            <div class="content">示例一</div>
+            <div class="content">示例一</div>
+            <div class="content">示例一</div>
+            <div class="content">示例一</div>
+         </div>
+               
+
+    </div>
+
+    <script>
+        var titles = document.querySelectorAll(".title")
+        var contents = document.querySelectorAll(".content")
+        var selectImg = document.querySelector(".selectImg")
+
+
+        var data = [
+            ["示例一","12346789789","45465","4499999"],
+            ["示例二","12346789789","45465","4499999"],
+            ["示例三","12346789789","45465","4499999"],
+            ["示例四","12346789789","45465","4499999"],
+            ["示例五","12346789789","45465","4499999"],
+                
+        ]
+        // 初始状态
+        changeContent1(0)
+        for(var i=0;i<titles.length;i++)
+        {
+            var title = titles[i]
+            title.setAttribute("index",i);
+
+            title.onmouseenter = function(){
+                var index = this.getAttribute("index");
+                selectImg.style.left = `${index*16}%`
+
+                changeContent1(index)
+
+            }
+        }
+        // 更改所有content标签内容
+        function changeContent(index){
+
+            var contentData = data[index]
+            for(var i=0;i<contents.length;i++){
+                var content = contents[i]
+                content.innerHTML = contentData[i]
+            }
+
+        }
+        // 更改所有content标签内容 (使用DOM节点写)
+        function changeContent1(index){
+            var contentData = data[index]
+            for(var i=0;i<contents.length;i++){
+                var content = contents[i];
+                while(content.firstChild){
+                    content.removeChild(content.firstChild);
+                }
+                var textNode = document.createTextNode(contentData[i])
+                content.appendChild(textNode);
+
+
+            }
+
+        }
+    </script>
+</body>
+</html>

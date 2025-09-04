@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        .div1{
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="div1" onclick="download1()">下载</div>
+    <div class="div2">111</div>
+
+    <script>
+
+        let div = document.querySelector(".div1");
+        let div2 = document.getElementsByClassName("div2");
+        
+        console.log(div);
+
+        console.log(div2);
+
+
+        
+        function download1(){
+            if(div.innerText = "下载"){
+                div.innerText = "下载中————————"
+            }
+            
+        }
+
+        
+        setInterval(function(){
+            let date = new Date();
+            if(date.getSeconds()<10){
+                div2[0].innerText = `${date.getFullYear()}年${date.getMonth()}月${date.getDate()}日星期${date.getDay()+1}${date.getHours()}时${date.getMinutes()}分0${date.getSeconds()}秒`;
+        
+            }
+            else{
+                div2[0].innerText = `${date.getFullYear()}年${date.getMonth()}月${date.getDate()}日星期${date.getDay()+1}${date.getHours()}时${date.getMinutes()}分${date.getSeconds()}秒`;
+        
+            }
+            
+        },1000);
+        
+
+
+
+        
+        
+    </script>
+</body>
+</html>

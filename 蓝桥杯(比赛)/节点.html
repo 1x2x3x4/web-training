@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .add{
+            width: 200px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: blanchedalmond;
+            text-align: center;
+            line-height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="father">
+        <div class="child1">111</div>
+        <div class="child2">222</div>
+        <div class="cc1"></div>
+        <div class="cc2"></div>
+        <div class="child3">333</div>
+        <div class="child4">444</div>
+        <!-- 这是一个注释 -->
+    </div>
+
+    <div class="add">给父视图添加一个子视图</div>
+
+    <script>
+        var father = document.querySelector(".father")
+        var child1 = document.querySelector(".child1")
+
+        
+        var add = document.querySelector(".add")
+        add.onclick = function(){
+            var child = document.createElement("div")
+            child.innerText = "我是新创建的div"
+            child.style.color = 'red'
+            
+            //添加节点
+            father.appendChild(child)
+            
+            father.prepend(child)
+
+            child1.remove()
+
+        }
+        
+        
+
+        
+        
+    </script>
+</body>
+</html>

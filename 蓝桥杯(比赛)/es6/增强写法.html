@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 1.对象属性的增强写法 当属性名和值对应的变量名 相同可以省略
+        const name = "123"
+        const skill = "45"
+
+        const xxx = {
+            name,
+            skill,
+            age:18
+        }
+        console.log(xxx);
+        
+        //对象方法的增强写法
+        const obj1 ={
+            name1 : "789",
+            skill,
+            introduce1:function(){
+                console.log(`我叫${obj1.name1},我的技能时${obj1['skill']}`);
+                
+            },
+            introduce2:()=> {
+                console.log(`我叫${obj1.name1},我的技能时${obj1['skill']}`);
+                
+            },
+            introduce3(){
+                console.log(`我叫${obj1.name1},我的技能时${obj1['skill']}`);
+            }
+        }
+        console.log(obj1);
+        obj1.introduce1()
+        obj1.introduce2()
+        obj1.introduce3()
+
+
+
+
+
+    </script>
+</body>
+</html>

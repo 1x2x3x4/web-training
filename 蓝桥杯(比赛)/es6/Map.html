@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //1.添加数据
+        const map = new Map()
+        //函数调用后，返回的是新数据情况下的map(链式调用：上一个函数的返回值，是下一个函数调用者本身)
+        map.set("name","123").set("age",18).set("address","china").set("name2","111")
+        // map.set("address","china")
+        console.log(map);
+        
+
+       //2.获取数据
+       const add = map.get("address")
+       console.log(add);
+
+       //3.has是否有键
+       console.log(map.has("name"));
+       console.log(map.has("name2"));
+       
+       
+        console.log(map);
+        map.delete("name2")
+        
+        console.log(map);
+        console.log(map.size);
+
+        //4.遍历
+        for(let [key,value] of map){
+
+            console.log("for of："+key,value);
+            
+        }
+        map.forEach(function(value,key){
+            console.log("forEach1："+key,value);
+        })
+
+        map.forEach((value,key)=>{
+            console.log("forEach2："+key,value);
+        })
+
+        console.log(map.keys());//返回键
+        console.log(map.values());//返回值
+        console.log(map.entries());//返回键值对
+        
+        map.keys().forEach(value=>{
+            console.log(value);
+            
+        })
+        for(let value of map.entries() ){
+            console.log(value[0]);
+            
+        }
+        var obj ={name:11,age:11}
+        console.log(Object.keys(obj).length);
+        
+        console.log(map.size);
+        
+
+
+
+
+    </script>
+</body>
+</html>

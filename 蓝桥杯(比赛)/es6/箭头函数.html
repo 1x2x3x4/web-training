@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="div1">111</div>
+    <script>
+
+        var fun = function(n,m){
+            console.log(n+m);
+        }
+
+        //无形参箭头函数 es6
+        var demo = () =>{
+            console.log("调用了箭头函数");
+            
+        }
+        fun(10,20);
+        demo()
+        
+         //有多个形参箭头函数
+        var demo2 = (n,m)=>{
+            console.log(n+m);
+            
+        }
+        demo2(4,6)
+        //有一个形参箭头函数
+        var demo3 = x =>{
+            console.log(x);
+            
+        }
+        demo3(100)
+
+
+        //函数体只有一行代码，大括弧简写
+        var demo4 = x => console.log(x);
+        
+        demo4(10000) 
+
+        //只有一行
+        var demo5 = (a,b)=> a+b;
+  
+        var num = demo5(10,99)
+        console.log(num);
+        
+
+
+        div1 = document.querySelector(".div1")
+        // div1.onclick = function(){
+        //     console.log("div1被点击了");
+        //     console.log(this);
+        // }
+
+
+
+        div1.onclick = () =>{
+            console.log("div1被点击了");
+            console.log(div1);
+            
+        }
+
+
+    </script>
+</body>
+</html>

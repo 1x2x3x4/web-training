@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .DateDiv{
+            height: 100px;
+            width: 1000px;
+            border: 1px solid gray;
+            margin: auto;
+            display: flex;
+            justify-items: space-evenly;          
+
+        }
+        .item{
+            height: 50px;
+            width: 100px;
+            border: 1px solid gray;
+            margin: 20px;
+            text-align: center;         
+            
+        }
+        #bg{
+            font-size: 19px;
+            background-color: rgb(142, 137, 137);
+        }
+    </style>
+</head>
+<body>
+    <div class="DateDiv">
+        <div class="item bg">
+            <div>周一</div>
+            <div>10-1</div>
+        </div>
+        <div class="item">
+            <div>周二</div>
+            <div>10-2</div>
+        </div>
+        <div class="item">
+            <div>周三</div>
+            <div>10-3</div>
+        </div>
+        <div class="item">
+            <div>周四</div>
+            <div>10-4</div>
+        </div>
+        <div class="item">
+            <div>周五</div>
+            <div>10-5</div>
+        </div>
+        <div class="item">
+            <div>周六</div>
+            <div>10-6</div>
+        </div>
+        <div class="item">
+            <div>周日</div>
+            <div>10-7</div>
+        </div>
+    </div>
+    <script>
+        var divs = document.querySelectorAll(".item");//返回的是一个集合
+        var lastindex = 0;//判断是否选中
+        for(let i = 0 ;i < divs.length;i++){
+
+            var div = divs[i];
+
+            div.setAttribute("index",i);//为div设置键值对（自定义DOM）
+
+            div.onclick = function ClickDiv(){  //点击事件
+
+                //使用this关键字调用函数内的元素
+                var index = this.getAttribute("index");
+
+                 //判断是否已经选中了
+                 if(index === lastindex){
+                    return
+                }
+
+                // console.log(index);
+                this.id = 'bg';
+                divs[lastindex].id = '';
+                this.style.color = 'black';
+                this.style.backgroundColor = '';
+
+                lastindex = index;
+            }
+            //鼠标移入事件
+            div.onmouseenter = function(){
+                var index = this.getAttribute("index");
+                console.log(index+"鼠标移入");
+
+                this.style.color = 'red';
+                this.style.backgroundColor = 'rgb(142, 137, 137)';
+                
+            }
+            div.onmouseleave = function(){
+                var index = this.getAttribute("index");
+                console.log(index+"鼠标移除");
+
+                if(this.id ==''){
+                    this.style.color = 'black';
+                    this.style.backgroundColor = '';
+                }
+            }
+        }
+    </script>
+    
+</body>
+</html>

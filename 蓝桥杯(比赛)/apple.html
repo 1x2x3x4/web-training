@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .imgDiv{
+            width: 600px;
+            margin: auto;
+            margin-top: 100px;
+            border-radius: 20px;
+            /* 右边偏移量 下方偏移量 模糊半径 扩展半径 内/外阴影 */
+            box-shadow:15px 15px 10px 2px gray;
+            /* 过度属性 */
+            transition: all 0.3s linear;
+        }
+        .img1{
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+        }
+        .title1{
+            padding-left: 30px;
+            padding-right: 30px;
+            font-size: 17px;
+            font-weight: 200;
+            box-sizing: border-box;
+            padding-top: 20px;
+        }
+        .title2{
+            padding-left: 30px;
+            padding-right: 30px;
+            font-size: 27px;
+            font-weight: 200;
+            box-sizing: border-box;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="imgDiv">
+        <div class="title1">轻松</div>
+        <div class="title2">新MAC到手了</div>
+        <img src="https://store.storeimages.cdn-apple.com/8756/as-images.apple.com/is/store-card-40-macbook-air-202503?wid=800&hei=1000&fmt=p-jpg&qlt=95&.v=1739502784018" alt="" class="img1">
+    </div>
+
+    <script>
+        var imgDiv  = document.querySelector(".imgDiv")
+        imgDiv.onmouseenter = function(){
+            imgDiv.style.transform = "scale(1.1)"
+            imgDiv.style.boxShadow = "15px 15px 10px 2px orange"
+
+        }
+        imgDiv.onmouseleave = function(){
+            imgDiv.style.transform = "scale(1)"
+            imgDiv.style.boxShadow = "15px 15px 10px 2px gray"
+
+        }
+
+
+
+    </script>
+
+</body>
+</html>

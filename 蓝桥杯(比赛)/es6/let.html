@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        //全局作用域a = 10
+        let a = 10
+        console.log(a);
+
+
+        if(1>0)
+        {        //块级作用域
+
+            let a = 20
+            console.log(a);
+        
+        }
+
+        for(let i=0;i<5;i++)
+        {
+            console.log(i);
+            
+        }
+        console.log(a);
+        
+        /*
+        */
+
+
+
+
+
+
+
+
+
+    </script>
+
+</body>
+</html>

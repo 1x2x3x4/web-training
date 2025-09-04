@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        /*
+            Proxy基本 
+            const proxy = new Proxy(target,handler)
+            target:你要代理的对象
+            handler:你的执行（拦截器对象）  
+
+            1.get(target,prop,reveiver)
+            拦截对象属性的读取，不让调用
+            切记：最后一定要有return
+
+            2.set(target,prop,value,reveiver)
+            切记：return true/false，不要忘了target[prop] = value
+
+            3.apply(target,thisArg,argumentsList)
+            thisArg：指的是函数调用的时候的this对象
+            argumentsList：形参列表
+            切记：return target(...argumentsList)
+
+            4.has(target,prop)
+            拦截in
+            
+        */
+
+        const fun1  = function(a,b){
+            return a+b;
+        }
+        const obg = {
+            name:"XX"
+        }
+
+        const handler = {
+            apply(target,thisArg,argumentsList){
+                console.log("你使用了相加函数，次数+1");
+                
+                return target(...argumentsList)
+
+            },
+            
+        }
+
+        const proxy = new Proxy(fun1,handler)
+        var number = proxy(10,20)
+        console.log(number);
+        
+
+
+
+
+        // const obj = {
+        //     name:"999",
+        //     age:18
+        // }
+
+        // const handler = {
+        //     //1.
+        //     get(target,prop){
+        //         if(prop in target){ //判断key是否存在对象里面
+        //             return target[prop]
+        //         }
+        //         else{
+        //             return  "没有这个属性"
+        //         }
+                
+        //     },
+        //     //2.
+        //     set(target,prop,value)
+        //     {   
+        //         if(prop == "name" && value == "9999999999999999"){
+        //             console.log("错误！！！");
+        //             return false;
+        //         }
+        //         else{
+        //             console.log("你设置了obj对象的属性的值，次数+1");
+        //             target[prop] = value
+        //             return true
+        //         }
+
+        //     }
+        // }
+        // const proxy = new Proxy(obj,handler)
+
+        // proxy.name = "9999999999999999"
+        
+        // console.log(proxy.name);
+        
+
+        // proxy.name = "1111111111111"
+        // console.log(proxy.name);
+
+
+
+
+
+
+        
+        // const obj ={
+        //     name:"123"
+        // }
+        // const fun = {
+        //     //在fun函数里面，重写obj对象的get方法
+        //     get(target,prop){
+        //         console.log("你输出了一次")
+        //         return target[prop]     //target.xxx target[xxx]
+        //     }
+
+        // }
+
+        // const proxy = new Proxy(obj,fun)
+        // console.log(proxy.name);    //get获取 set设置
+        
+        // //当你在执行输出123的时候，记录一下次数
+        // // console.log(obj.name);
+
+
+
+    </script>
+</body>
+</html>

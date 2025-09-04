@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .name{
+            width: 100px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            font-size: 17px;
+            border-radius: 20px;
+            border: 1px solid gray;
+            float: left;
+            margin-left: 50px;
+        }
+        .highLight{
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="name">1</div>
+    <div class="name">2</div>
+    <div class="name">3</div>
+    <div class="name">4</div>
+    <div class="name">5</div>
+
+
+
+    <script>
+        var divs = document.querySelectorAll(".name")
+        var lastIndex = 0
+        for(let i = 0;i<divs.length;i++){
+
+            var div = divs[i]
+           
+            //给每一个按钮设置点击事件
+            div.onclick = function(){
+               
+                divs[lastIndex].className = "name"
+                divs[i].className = "name highLight"    //点击者高亮状态
+                lastIndex = i;
+                
+
+            }
+        }
+        
+
+
+    </script>
+</body>
+</html>

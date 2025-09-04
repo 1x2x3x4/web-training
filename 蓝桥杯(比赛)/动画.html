@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            width: 200px;
+            height: 200px;
+            background-color:blue;
+            margin-left: 100px;
+            margin-top: 200px;
+            margin: auto;
+            /* 动画和浮动没有联系 */
+            /* float: left; */
+            line-height: 100px;
+            text-align: center;
+
+            
+        }
+
+        @keyframes xz{
+            0%{
+                width: 100px;
+                height: 100px;
+                transform: rotate(45deg);
+                background-color:blue;
+            }
+            25%{
+                transform: rotate(135deg);
+                background-color:rgb(151, 212, 18);
+            }
+            50%{
+                transform: rotate(225deg);
+                background-color:rgb(1, 253, 211);
+                width: 200px;
+                height: 200px;
+            }
+            75%{
+                transform: rotate(315deg);
+                background-color:rgb(255, 0, 153);
+            }
+            100%{
+                width: 100px;
+                height: 100px;
+                transform: rotate(405deg);
+                background-color:blue;
+            }
+        
+        }
+        @keyframes big{
+            50%{
+                transform: scale(2);
+            }
+            100%{
+                transform: scale(1);
+            }
+        }
+
+        .rotateBox{
+            margin-top: 100px;
+            transform: rotate(45deg);
+            animation: xz 6s ease-in-out infinite;
+        }
+        .scaleBox{
+            width: 100px;
+            height: 50px;
+            background-color: brown;
+            margin-top: 50px;
+            animation: big 4s linear infinite;
+
+        }
+    </style> 
+</head>
+<body>
+    <div class="box rotateBox" ></div>
+    <div class="box scaleBox"></div>
+
+    <script>
+
+
+    </script>
+</body>
+</html>

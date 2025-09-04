@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        //1.字符串
+        const str = "hello world"
+        console.log(str.includes("hello"));
+        console.log(str.includes("Hello"));//区分大小写
+        
+        var str2 = str.repeat(2)
+        console.log(str2);
+        
+        //函数
+        function introduce(name="请输入你的名字",age=0){
+            console.log(`我叫${name},我今年${age}岁`);
+            
+        }
+        introduce("123",19);
+        introduce();
+        
+        //...形参 就是一个可扩展参数 --数组
+        function add(...number){
+            // return [...number];
+            var s = 0;
+            for(let i of number){
+                s += i;
+            }
+            return s;
+            //N个相加
+        }
+        console.log("多个数相加："+add(65,10,15,20));
+        
+        //3.数组
+        const arr1 = [1,2,3,4,5]
+        const arr2 = [...arr1,6,7,8]
+        const arr3 = [...arr1,...arr2,9]
+
+        console.log(arr1);
+        console.log(arr2);
+        console.log(arr3);
+
+        //一个满足条件的元素
+        var x = arr3.find(function(element){
+            return element>6
+            
+        })
+        //第一个满足条件的下标
+        var y = arr3.findIndex(element=>{
+            return element >2
+        })
+
+
+        console.log(x);
+        console.log(y);
+
+        //4.对象
+        const title = (10>100)?"ttt":"999"
+        const obj = {
+            //[变量] 返回变量计算后的值
+            [title]:"ttt的值"
+        }        
+        console.log(obj);
+        
+        const obj2 ={
+            name:"777"
+        }
+        console.log(obj2);
+        
+        var obj3 = Object.assign(obj,obj2)
+        console.log(obj3);
+        
+         
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .div5{
+            background-color: antiquewhite;
+            width: 100px;
+            height: 100px;
+        }
+        #div66{
+            font-size: 60px;
+        }
+    </style>
+</head>
+<body>
+    <div class="div1">123</div>
+    <div class="div2">456</div>
+    <input class="input" type="text" onclick="log1()">
+    <div class="div3" onclick="cmmit()">点击修改123样式</div>
+
+    <script>
+        var div1 = document.querySelector(".div1");
+        var div2 = document.querySelector(".div2");
+        var input = document.querySelector(".input")
+
+
+        //修改div样式
+        function cmmit(){
+            if(div1.id == 'div3'){
+                div1.id = 'div66'
+            }
+            else{
+                div1.id = 'div3'
+            }
+            
+        }
+
+        //获取表单元素
+        function log1(){
+            console.log(input.value);
+        }
+    </script>
+</body>
+</html>

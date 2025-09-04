@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <a href="./index.html" target="_blank">index</a>
+    <script>
+        //会话存储：会存储在当前网页之中，如果跳转到其他网页中，则拿不到，浏览器关闭之后，也拿不到
+        //使用：用户在当前网页中，需要做一些临时的动态的存储数据
+
+
+        sessionStorage.setItem("username1","张三")
+
+        //删除指定的 键
+        sessionStorage.removeItem("username1")
+
+        //清除所有的存储 慎用
+        // sessionStorage.clear()
+
+        
+        //本地存储：会存储在浏览器中，即使页面关闭也会存在，只能手动清除
+        localStorage.setItem("username1","张三")
+        localStorage.setItem("password","111")
+        localStorage.setItem("password1","22")
+
+    </script>
+</body>
+</html>

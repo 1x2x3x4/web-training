@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+  body {
+      background-color: rgba(0, 0, 0, 0.7);
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 90%;
+      height: 400px;
+      max-width: 400px;
+      background-color: #fff;
+      margin: 150px auto;
+      padding: 30px 20px;
+      border-radius: 20px;
+      box-sizing: border-box;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    .title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      line-height: 30px;
+    }
+
+    .phone {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid gray;
+      padding-bottom: 5px;
+      padding-top: 50px;
+    }
+
+    .phone.active {
+      border-color: #5dcdcb;
+    }
+
+    .area {
+      font-size: 18px;
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+
+    .phonetext {
+      flex: 1;
+      font-size: 18px;
+      border: none;
+      outline: none;
+    }
+
+    .alertTitle {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+      display: none;
+      text-align: center;
+    }
+    .line{
+        width: 100%;
+        margin: auto;
+        height: 1px;
+        background-color: gray;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="title">手机号登录：</div>
+        <!-- 手机号码输入框 -->
+         <div class="phone">
+            <div class="area"> +86| </div>
+            <input type="text" class="phonetext" placeholder="请输入手机号">
+            
+         </div>
+         <div class="line"></div> 
+         <div class="alertTitle">请输入合法的手机号码</div>
+
+         <div class="phone">
+            <div class="area"> +86| </div>
+            <input type="text" class="phonetext" placeholder="请输入验证码">
+            
+         </div>
+         <div class="line"></div> 
+    </div> 
+
+    <script>
+        var phonetexts = document.querySelectorAll(".phonetext")
+        var lines  = document.querySelectorAll(".line")
+        var alertTitle  = document.querySelector(".alertTitle")
+
+        phonetexts.forEach(function(input,index){
+            const line = lines[index];
+        
+
+        //监听手机号码
+        input.onfocus = function(){
+            line.style.backgroundColor = "#5dcdcb"
+        }
+
+        input.onblur = function(){
+            line.style.backgroundColor = "gray"
+        }   
+
+        input.oninput = function(){
+            //手机号码11位（合法）
+            if(this.value.length == 11){
+                alertTitle.style.display = 'none'
+            }
+            else if(this.value.length <11){
+                alertTitle.style.display = 'block'
+            }
+
+        }
+    });
+    </script>
+</body>
+</html>

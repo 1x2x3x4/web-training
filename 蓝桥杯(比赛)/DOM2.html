@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .div5{
+            background-color: antiquewhite;
+            width: 100px;
+            height: 100px;
+        }
+        #div66{
+            font-size: 60px;
+        }
+        .div2{
+            background-color: red;
+        }
+        .div99{
+            background-color: greenyellow;
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="div1">123</div>
+    <div class="div2">456</div>
+    <div class="div3">789</div>
+    <input class="input" type="text" onclick="log1()">
+    <div class="div11" onclick="cmmit()">点击修改123样式</div>
+    <div class="div22" onclick="log2()">点击修改456样式</div>
+    <div class="div22" onclick="log3()">点击修改789样式</div>
+
+    <script>
+        var div1 = document.querySelector(".div1");
+        var div2 = document.querySelector(".div2");
+        var input = document.querySelector(".input");
+        var div3 = document.querySelector(".div3");
+
+
+        //修改div样式
+        function cmmit(){
+            if(div1.id == 'div3'){
+                div1.id = 'div66'
+            }
+            else{
+                div1.id = 'div3'
+            }
+            
+        }
+
+        //获取表单元素
+        function log1(){
+            console.log(input.value);
+        }
+        //通过class名操纵标签元素，注意使用className获取
+        function log2(){
+            console.log(div2.className);
+            if(div2.className == 'div2'){
+                div2.className = div2.className + ' div5'
+            }
+            else{
+                div2.className ='div2'
+            }
+            
+        }
+        //使用classList操纵标签元素
+        function log3(){
+            if(div3.className.includes("div3")){
+                div3.classList.remove("div3");
+                div3.classList.add("div99");
+            }
+            else{
+                div3.classList.remove("div99");
+                div3.classList.add("div3")
+            }
+           
+            
+            
+        }
+
+
+
+
+
+
+    </script>
+</body>
+</html>

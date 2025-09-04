@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            width: 600px;
+            height: 300px;
+            margin: auto;
+        }
+        .img{
+            display: none;
+        }
+        .showImg{
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <img src="" alt="图片一" class="img showImg">
+        <img src="" alt="图片二" class="img">
+        <img src="" alt="图片三" class="img">
+        <img src="" alt="图片四" class="img">
+        <img src="" alt="图片五" class="img">
+        <img src="" alt="图片六" class="img">
+        <img src="" alt="图片七" class="img">
+    </div>
+
+    <script>
+        var imgs = document.querySelectorAll(".img")
+        var index = 0 ;
+        document.body.onkeydown = function(){
+
+            // console.log(event.keyCode);
+            if(event.keyCode == 39){
+
+
+                // console.log("right");检测是右
+                imgs[index].classList.remove("showImg");
+                index = (index+1)%imgs.length;
+                imgs[index].classList.add("showImg");
+
+                
+                
+            }
+            else if(event.keyCode == 37){
+                // console.log("left");检测是左
+ 
+                // console.log("right");检测是右
+                imgs[index].classList.remove("showImg");
+                index = (index-1+imgs.length)%imgs.length;
+                imgs[index].classList.add("showImg");
+                
+                
+            }
+            
+            
+
+
+        }
+    </script>
+</body>
+</html>

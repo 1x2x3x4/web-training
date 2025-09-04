@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .text{
+        width:500px;
+        height: 100px;
+        font-size: 20px;
+        }
+    </style>
+   
+</head>
+<body>
+    <input type="text" class="text">
+
+    <script>
+        var text = document.querySelector(".text");
+
+        // //暂时弃用
+        // text.onfocusin = function(){
+        //     console.log("获得焦点");
+            
+        // }
+        // //暂时弃用
+        // text.onfocusout = function(){
+        //     console.log("失去焦点");
+        // }
+        text.oninput = function(){
+            console.log(this.value);
+            
+        }
+
+        text.onchange = function(){
+            console.log("发生改变了");
+            
+        }
+
+        text.onfocus = function(){
+            console.log("获得焦点");
+        }
+        
+        text.onblur = function(){
+            console.log("失去焦点");
+        }
+
+    </script>
+</body>
+</html>

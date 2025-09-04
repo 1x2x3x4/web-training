@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //网络请求代码
+        // 1.创建XMLHttpRequest，用于服务器交互数据的基础对象
+       var ajax = new XMLHttpRequest()
+
+        // 2.配置请求参数
+        // open(method,请求地址)    初始化请求
+        // method:get/post/delete/put等
+        // 请求地址：题目要求的json目录
+        ajax.open("GET","./文件名.json")
+
+       
+
+        //3.请求完成后的回调函数
+       ajax.onload = function(){
+
+             //3.1 判断请求http的状态码是否成功
+            if(ajax.status == 200){
+
+                //解压成js文件
+            var data = JSON.parse(ajax.responseText)
+
+                //3.2 DOM
+               var list = document.querySelector("#list")
+                //3.3 遍历json数据，动态创建item元素,添加到list上
+                for(var i=0;i<data.length;i++){
+                    var rowData = data[i]//  得到每一条的数组内容
+                    //创建单行div：item
+                    var item = document.createElement("div")
+                    item.className = "item"
+                     //给item添加图片item-img和内容item-info
+                    item.innerHTML = `
+                    <img src="${rowData.img}" alt="" class="item-img">
+                    <div class="item-info">
+                    <div class="item-name">${rowData.name}</div>
+                    <div class="item-price">${rowData.price}</div>
+                    </div>
+                    `
+                    //3.6将item添加到list
+                    list.appendChild(item)
+                }
+            }
+            else{
+
+                console.error("请求失败！！!");
+                
+            }
+        }
+        // 4.错误处理
+        ajax.onerror = function(){
+            console.error("请求失败！！!");
+        }
+
+        // 5.发送请求
+        ajax.send()
+
+    </script>
+</body>
+</html>
